@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
-import { ArrowDown, ArrowUpRight, Check, Minus } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, MessageCircle, Minus } from "lucide-react";
 import icon from "@/assets/finewine-icon.png.asset.json";
 
 const REPO = "https://github.com/stoicswe/Endfield_FineWine";
 const RELEASES = `${REPO}/releases`;
 const DOCS = `${REPO}/wiki`;
+const DISCORD = "https://discord.gg/6BJn2N7AAP";
 const ENDFIELD = "https://endfield-finewine.web.app";
 
 const TITLE = "FineWine — Windows games on Apple Silicon";
@@ -109,6 +110,7 @@ function Index() {
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={RELEASES} className={solid}>Download FineWine <ArrowDown className="h-4 w-4" /></a>
             <a href={DOCS} className={ghost}>Read the docs</a>
+            <a href={DISCORD} target="_blank" rel="noreferrer" className={ghost}>Discord <MessageCircle className="h-4 w-4" /></a>
           </div>
           <p className="mt-5 text-xs text-muted-foreground">Beta · macOS 26 or later · Apple Silicon</p>
 
