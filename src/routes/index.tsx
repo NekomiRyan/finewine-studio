@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight, Check, MessageCircle, Minus } from "lucide-react";
-import icon from "@/assets/finewine-icon.png.asset.json";
 
 const REPO = "https://github.com/stoicswe/Endfield_FineWine";
 const RELEASES = `${REPO}/releases`;
 const DOCS = `${REPO}/wiki`;
 const DISCORD = "https://discord.gg/6BJn2N7AAP";
+const ICON = "/finewine-logo.png";
 const ENDFIELD = "https://endfield-finewine.web.app";
 
 const TITLE = "FineWine — Windows games on Apple Silicon";
@@ -85,7 +85,7 @@ function Index() {
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
         <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <a href="/" className="flex shrink-0 items-center gap-2 font-semibold tracking-tight">
-            <img src={icon.url} alt="" className="h-6 w-6" /> FineWine
+            <img src={ICON} alt="" className="h-6 w-6" /> FineWine
           </a>
           <div className="flex items-center gap-5 sm:gap-7">
             <Link to="/compatibility" className="text-xs text-foreground hover:text-wine">Compatibility</Link>
@@ -116,7 +116,7 @@ function Index() {
 
           <div className="relative mt-20 flex flex-col items-center pb-8 sm:mt-24">
             <div className="glow pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[min(640px,100%)] -translate-x-1/2 -translate-y-1/2" />
-            <img src={icon.url} alt="FineWine app icon" width={1024} height={1024} className="float relative h-44 w-44 drop-shadow-[0_30px_60px_rgba(0,0,0,0.8)] sm:h-56 sm:w-56" />
+            <img src={ICON} alt="FineWine app icon" width={1024} height={1024} className="float relative h-44 w-44 drop-shadow-[0_30px_60px_rgba(0,0,0,0.8)] sm:h-56 sm:w-56" />
             <p className="relative mt-8 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">ARM64 Wine · FEX · Metal</p>
           </div>
         </section>
