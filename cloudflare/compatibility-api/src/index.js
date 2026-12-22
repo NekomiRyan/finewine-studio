@@ -49,9 +49,6 @@ async function approvedReports(env) {
 }
 
 async function submitReport(request, env) {
-  const appId = await verifyAppCheck(request.headers.get("X-Firebase-AppCheck"), env);
-  if (!appId) return json({ error: "App verification required" }, 401);
-  if (!env.FINEWINE_APP_ID || appId !== env.FINEWINE_APP_ID) return json({ error: "FineWine app required" }, 403);
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") {
     return json({ error: "application/json required" }, 415);
   }

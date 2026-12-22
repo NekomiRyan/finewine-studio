@@ -18,13 +18,12 @@ Only the public performance fields are returned. Personal data is never exposed.
 
 ## Submit a report
 
-The FineWine macOS app sends a `POST` request with a Firebase App Check token:
+The FineWine macOS app sends a `POST` request with the report JSON:
 
 ```sh
 curl -X POST \
   https://finewine-compatibility-api.zhouryan16.workers.dev/submitReport \
   -H 'Content-Type: application/json' \
-  -H 'X-Firebase-AppCheck: APP_CHECK_TOKEN' \
   --data '{
     "schemaVersion": 1,
     "fineWineVersion": "0.1.0",
