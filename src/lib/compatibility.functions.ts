@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { responseSchema } from "./compatibility-schema";
 
 export const readCompatibility = createServerFn({ method: "GET" }).handler(async () => {
-  const url = process.env["REPORTS_PUBLIC_API_URL"];
+  const url = process.env["REPORTS_PUBLIC_API_URL"] ?? "https://finewine-compatibility-api.zhouryan16.workers.dev/approvedReports";
   if (!url) return { reports: [], state: "unconfigured" as const, hasMore: false };
   try {
     const parsed = new URL(url);

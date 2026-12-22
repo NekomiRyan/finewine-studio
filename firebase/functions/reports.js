@@ -5,7 +5,7 @@ export const reportSchema = z.strictObject({
   fineWineVersion: z.string().min(1).max(64).regex(/^[A-Za-z0-9._+-]+$/),
   game: label, macModel: label, cpu: label, gpu: label,
   ramGB: z.number().int().min(1).max(1024),
-  avgFps: z.number().finite().min(0).max(2000),
+  avgFps: z.number().finite().min(0).max(2000).nullable(),
   graphicsDriver: label, d3dLevel: z.enum(['9','10','10.0','10.1','11','11.0','11.1','12','12.0','12.1','12.2']),
   durationSeconds: z.number().int().min(1).max(86400),
 });

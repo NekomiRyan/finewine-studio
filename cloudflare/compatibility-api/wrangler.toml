@@ -1,0 +1,8 @@
+name = "finewine-compatibility-api"
+main = "src/index.js"
+compatibility_date = "2026-12-22"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "finewine-compatibility"
+database_id = "04b9301c-adb4-4c49-8827-63bb40e01549"

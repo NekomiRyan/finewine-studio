@@ -3,13 +3,16 @@ import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { getAppCheck } from 'firebase-admin/app-check';
 import { getAuth } from 'firebase-admin/auth';
 import { onRequest } from 'firebase-functions/v2/https';
+import { defineSecret } from 'firebase-functions/params';
 import { validateReport, MAX_BYTES, nextRate, publicReport } from './reports.js';
 initializeApp();
 const db = getFirestore();
 const options = { region: 'us-central1', maxInstances: 5, invoker: 'public' };
+const fineWineAppId = defineSecret('FINEWINE_APP_ID');
+const submitOptions = { ...options, secrets: [fineWineAppId] };
 
 // No IPs, account IDs, serial numbers or device identifiers are retained.
-export const submitReport = onRequest(options, async (req,res) => {
+export const submitReport = onRequest(submitOptions, async (req,res) => {
   res.set('Cache-Control','no-store');
   if(req.method !== 'POST') { res.set('Allow','POST'); res.status(405).json({error:'POST required'}); return; }
   if(!req.is('application/json')) { res.status(415).json({error:'application/json required'}); return; }
@@ -19,7 +22,7 @@ export const submitReport = onRequest(options, async (req,res) => {
   try {
     const claims = await getAppCheck().verifyToken(token);
     // Configure the registered FineWine macOS app ID, never accept other project apps.
-    if(!process.env.FINEWINE_APP_ID || claims.app_id !== process.env.FINEWINE_APP_ID) {res.status(403).json({error:'FineWine app required'});return;}
+    if(!fineWineAppId.value() || claims.app_id !== fineWineAppId.value()) {res.status(403).json({error:'FineWine app required'});return;}
   } catch {res.status(401).json({error:'Invalid app verification'});return;}
   let payload;
   try {payload=validateReport(req.rawBody.toString('utf8'));} catch {res.status(400).json({error:'Invalid report fields'});return;}

@@ -11,7 +11,7 @@ Deploy into the existing Firebase project, not a new project. Merge the two coll
 
 ## App contract
 
-POST JSON to `submitReport`: `schemaVersion:1`, nonempty `fineWineVersion`, `game` (a title string), `macModel`, `cpu`, `gpu`, `ramGB` (1–1024), `avgFps` (0–2000), `graphicsDriver`, `d3dLevel` (9/10/10.0/10.1/11/11.0/11.1/12/12.0/12.1/12.2), `durationSeconds` (1–86400). Labels are bounded to 120 characters; version is bounded to 64. Unknown fields are rejected. Limit: 4096 bytes. The empty strings and RAM 0 in the example are placeholders and are rejected.
+POST JSON to `submitReport`: `schemaVersion:1`, nonempty `fineWineVersion`, `game` (a title string), `macModel`, `cpu`, `gpu`, `ramGB` (1–1024), `avgFps` (0–2000 or `null` when FPS cannot be measured), `graphicsDriver`, `d3dLevel` (9/10/10.0/10.1/11/11.0/11.1/12/12.0/12.1/12.2), `durationSeconds` (1–86400). Labels are bounded to 120 characters; version is bounded to 64. Unknown fields are rejected. Limit: 4096 bytes. The empty strings and RAM 0 in the example are placeholders and are rejected.
 
 The server responds 202 pending, 400 invalid input, 401/403 app verification failure, 413 oversized, 415 wrong type, 429 rate limit, or 503 unavailable. The app should retry 429 after `Retry-After`, and retry temporary failures with bounded backoff, not send repeatedly.
 
