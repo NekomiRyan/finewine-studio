@@ -110,7 +110,7 @@ function Index() {
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={RELEASES} className={solid}>Download FineWine <ArrowDown className="h-4 w-4" /></a>
             <a href={DOCS} className={ghost}>Read the docs</a>
-            <a href={DISCORD} target="_blank" rel="noreferrer" className={ghost}>Discord <MessageCircle className="h-4 w-4" /></a>
+            <a href={DISCORD} target="_blank" rel="noreferrer" className={`${pill} border border-[#5865F2] bg-[#5865F2] text-white hover:border-[#4752C4] hover:bg-[#4752C4]`}>Discord <MessageCircle className="h-4 w-4" /></a>
           </div>
           <p className="mt-5 text-xs text-muted-foreground">Beta · macOS 26 or later · Apple Silicon</p>
 
