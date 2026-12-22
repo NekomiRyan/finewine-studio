@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
 import { ArrowDown, ArrowUpRight, Check, Minus } from "lucide-react";
 import icon from "@/assets/finewine-icon.png.asset.json";
@@ -86,6 +86,7 @@ function Index() {
             <img src={icon.url} alt="" className="h-6 w-6" /> FineWine
           </a>
           <div className="flex items-center gap-5 sm:gap-7">
+            <Link to="/compatibility" className="text-xs text-foreground hover:text-wine">Compatibility</Link>
             <a href={DOCS} className="hidden text-xs text-muted-foreground hover:text-foreground sm:inline">Documentation</a>
             <a href={REPO} className="hidden text-xs text-muted-foreground hover:text-foreground sm:inline">GitHub</a>
             <a href={RELEASES} className={`${ghost} h-9 px-4 text-xs`}>Download</a>

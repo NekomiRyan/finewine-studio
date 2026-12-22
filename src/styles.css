@@ -152,3 +152,7 @@
     -webkit-font-smoothing: antialiased;
   }
 }
+
+.compat-control { width:100%; height:44px; border:1px solid var(--border); border-radius:10px; background:var(--card); color:var(--foreground); font-size:12px; padding:0 14px; }
+.compat-control.pl-11 { padding-left:44px; }
+.compat-control:focus-visible { outline:2px solid var(--wine); outline-offset:2px; }

@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Compatibility architecture
+- Keep Firebase Cloud Functions in `firebase/functions`, separate from the TanStack runtime, because Firebase Admin SDK targets Node rather than Workers.
+- Read compatibility through a server function and the approved-only Firebase endpoint; never expose intake or moderation writes to website clients.

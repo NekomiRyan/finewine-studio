@@ -10,33 +10,66 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CompatibilityRouteImport } from './routes/compatibility'
+import { Route as CompatibilityIndexRouteImport } from './routes/compatibility.index'
+import { Route as CompatibilityGameIdRouteImport } from './routes/compatibility.$gameId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompatibilityRoute = CompatibilityRouteImport.update({
+  id: '/compatibility',
+  path: '/compatibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompatibilityIndexRoute = CompatibilityIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CompatibilityRoute,
+} as any)
+const CompatibilityGameIdRoute = CompatibilityGameIdRouteImport.update({
+  id: '/$gameId',
+  path: '/$gameId',
+  getParentRoute: () => CompatibilityRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/compatibility': typeof CompatibilityRouteWithChildren
+  '/compatibility/$gameId': typeof CompatibilityGameIdRoute
+  '/compatibility/': typeof CompatibilityIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/compatibility/$gameId': typeof CompatibilityGameIdRoute
+  '/compatibility': typeof CompatibilityIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/compatibility': typeof CompatibilityRouteWithChildren
+  '/compatibility/$gameId': typeof CompatibilityGameIdRoute
+  '/compatibility/': typeof CompatibilityIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/compatibility' | '/compatibility/$gameId' | '/compatibility/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/compatibility/$gameId' | '/compatibility'
+  id:
+    | '__root__'
+    | '/'
+    | '/compatibility'
+    | '/compatibility/$gameId'
+    | '/compatibility/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CompatibilityRoute: typeof CompatibilityRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +81,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compatibility': {
+      id: '/compatibility'
+      path: '/compatibility'
+      fullPath: '/compatibility'
+      preLoaderRoute: typeof CompatibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compatibility/': {
+      id: '/compatibility/'
+      path: '/'
+      fullPath: '/compatibility/'
+      preLoaderRoute: typeof CompatibilityIndexRouteImport
+      parentRoute: typeof CompatibilityRoute
+    }
+    '/compatibility/$gameId': {
+      id: '/compatibility/$gameId'
+      path: '/$gameId'
+      fullPath: '/compatibility/$gameId'
+      preLoaderRoute: typeof CompatibilityGameIdRouteImport
+      parentRoute: typeof CompatibilityRoute
+    }
   }
 }
 
+interface CompatibilityRouteChildren {
+  CompatibilityGameIdRoute: typeof CompatibilityGameIdRoute
+  CompatibilityIndexRoute: typeof CompatibilityIndexRoute
+}
+
+const CompatibilityRouteChildren: CompatibilityRouteChildren = {
+  CompatibilityGameIdRoute: CompatibilityGameIdRoute,
+  CompatibilityIndexRoute: CompatibilityIndexRoute,
+}
+
+const CompatibilityRouteWithChildren = CompatibilityRoute._addFileChildren(
+  CompatibilityRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CompatibilityRoute: CompatibilityRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

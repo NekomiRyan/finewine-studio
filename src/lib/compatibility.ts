@@ -1,0 +1,17 @@
+import { queryOptions } from "@tanstack/react-query";
+import { readCompatibility } from "./compatibility.functions";
+
+import type { Report } from "./compatibility-schema";
+export type { Report } from "./compatibility-schema";
+export const compatibilityQuery = queryOptions({ queryKey: ["compatibility"], queryFn: () => readCompatibility(), staleTime: 60_000 });
+export function verdict(fps: number) { return fps >= 60 ? "60+ FPS" : fps >= 30 ? "30–59 FPS" : "Below 30 FPS"; }
+export function gamesFromReports(reports: Report[]) {
+  const grouped = new Map<string, Report[]>();
+  for (const r of reports) grouped.set(r.game.id, [...(grouped.get(r.game.id) ?? []), r]);
+  return [...grouped].map(([id, rs]) => ({ id, name: rs[0]!.game.name, reports: rs, fps: rs.reduce((sum, r) => sum + r.averageFPS, 0) / rs.length, latest: rs.reduce((d, r) => r.approvedAt > d ? r.approvedAt : d, "") }));
+}
+export function performanceGroups(reports: Report[]) {
+  const grouped = new Map<string, Report[]>();
+  for (const r of reports) { const key = JSON.stringify([r.cpu, r.ramGB, r.graphicsDriver, r.direct3DLevel]); grouped.set(key, [...(grouped.get(key) ?? []), r]); }
+  return [...grouped].map(([key, rs]) => ({ key, cpu: rs[0]!.cpu, ramGB: rs[0]!.ramGB, driver: rs[0]!.graphicsDriver, d3d: rs[0]!.direct3DLevel, fps: rs.reduce((n, r) => n + r.averageFPS, 0) / rs.length, count: rs.length }));
+}
