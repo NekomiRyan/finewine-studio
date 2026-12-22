@@ -75,10 +75,10 @@ async function submitReport(request, env) {
     "INSERT INTO intake_rate (id, minute, count) VALUES (1, ?, 1) ON CONFLICT(id) DO UPDATE SET minute = excluded.minute, count = excluded.count",
   ).bind(minute);
   const insert = env.DB.prepare(
-    "INSERT INTO reports (id, payload, status, created_at) VALUES (?, ?, 'pending', ?)",
-  ).bind(id, JSON.stringify(payload), now);
+    "INSERT INTO reports (id, payload, status, created_at, approved_at) VALUES (?, ?, 'approved', ?, ?)",
+  ).bind(id, JSON.stringify(payload), now, now);
   await env.DB.batch([rate, insert]);
-  return json({ status: "pending" }, 202);
+  return json({ status: "approved" }, 201);
 }
 
 async function moderateReport(request, env) {
