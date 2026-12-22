@@ -10,8 +10,12 @@ let jwksExpiresAt = 0;
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const origin = request.headers.get("Origin");
+    const allowedOrigin = new Set(["https://finewineproject.app", "https://finewine.web.app"]).has(origin)
+      ? origin
+      : "https://finewineproject.app";
     const headers = {
-      "Access-Control-Allow-Origin": "https://finewineproject.app",
+      "Access-Control-Allow-Origin": allowedOrigin,
       "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Firebase-AppCheck",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "X-Content-Type-Options": "nosniff",

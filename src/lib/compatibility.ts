@@ -1,9 +1,16 @@
 import { queryOptions } from "@tanstack/react-query";
-import { readCompatibility } from "./compatibility.functions";
+import { fetchCompatibility, readCompatibility } from "./compatibility.functions";
+import { REPORTS_PUBLIC_API_URL } from "./compatibility.functions";
 
 import type { Report } from "./compatibility-schema";
 export type { Report } from "./compatibility-schema";
-export const compatibilityQuery = queryOptions({ queryKey: ["compatibility"], queryFn: () => readCompatibility(), staleTime: 60_000 });
+export const compatibilityQuery = queryOptions({
+  queryKey: ["compatibility"],
+  queryFn: () => typeof window === "undefined"
+    ? readCompatibility()
+    : fetchCompatibility(REPORTS_PUBLIC_API_URL).then(data => ({ ...data, state: "ready" as const })).catch(() => ({ reports: [], state: "unavailable" as const, hasMore: false })),
+  staleTime: 60_000,
+});
 export function verdict(fps: number) { return fps >= 60 ? "60+ FPS" : fps >= 30 ? "30–59 FPS" : "Below 30 FPS"; }
 function averageFPS(reports: Report[]) {
   const measured = reports.flatMap(r => r.averageFPS === null ? [] : [r.averageFPS]);
