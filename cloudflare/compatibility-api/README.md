@@ -41,4 +41,4 @@ curl -X POST \
   }'
 ```
 
-Use `"avgFps": null` when FPS cannot be measured. A valid submission returns HTTP `201` with `{"status":"approved"}` and appears in `/approvedReports` immediately.
+Use `"avgFps": null` and `"d3dLevel": "unavailable"` when those values cannot be measured. A valid submission returns HTTP `201` with `{"status":"approved"}` and appears in `/approvedReports` immediately.

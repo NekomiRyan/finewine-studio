@@ -69,7 +69,7 @@ async function submitReport(request, env) {
   const id = crypto.randomUUID().replaceAll("-", "").slice(0, 20);
   const now = new Date().toISOString();
   const rate = env.DB.prepare(
-    "INSERT INTO intake_rate (id, minute, count) VALUES (1, ?, 1) ON CONFLICT(id) DO UPDATE SET minute = excluded.minute, count = excluded.count",
+    "INSERT INTO intake_rate (id, minute, count) VALUES (1, ?, 1) ON CONFLICT(id) DO UPDATE SET minute = excluded.minute, count = CASE WHEN intake_rate.minute = excluded.minute THEN intake_rate.count + 1 ELSE 1 END",
   ).bind(minute);
   const insert = env.DB.prepare(
     "INSERT INTO reports (id, payload, status, created_at, approved_at) VALUES (?, ?, 'approved', ?, ?)",
@@ -103,7 +103,7 @@ async function moderateReport(request, env) {
 function validateReport(report) {
   const keys = ["schemaVersion", "fineWineVersion", "game", "macModel", "cpu", "gpu", "ramGB", "avgFps", "graphicsDriver", "d3dLevel", "durationSeconds"];
   if (!report || typeof report !== "object" || Object.keys(report).some((key) => !keys.includes(key)) || Object.keys(report).length !== keys.length) throw new Error("shape");
-  if (report.schemaVersion !== 1 || !version(report.fineWineVersion) || !label(report.game) || !label(report.macModel) || !label(report.cpu) || !label(report.gpu) || !Number.isInteger(report.ramGB) || report.ramGB < 1 || report.ramGB > 1024 || !(report.avgFps === null || (typeof report.avgFps === "number" && Number.isFinite(report.avgFps) && report.avgFps >= 0 && report.avgFps <= 2000)) || !label(report.graphicsDriver) || !["9", "10", "10.0", "10.1", "11", "11.0", "11.1", "12", "12.0", "12.1", "12.2", "D3D9", "D3D10", "D3D10.0", "D3D10.1", "D3D11", "D3D11.0", "D3D11.1", "D3D12", "D3D12.0", "D3D12.1", "D3D12.2"].includes(report.d3dLevel) || !Number.isInteger(report.durationSeconds) || report.durationSeconds < 1 || report.durationSeconds > 86400) throw new Error("fields");
+  if (report.schemaVersion !== 1 || !version(report.fineWineVersion) || !label(report.game) || !label(report.macModel) || !label(report.cpu) || !label(report.gpu) || !Number.isInteger(report.ramGB) || report.ramGB < 1 || report.ramGB > 1024 || !(report.avgFps === null || (typeof report.avgFps === "number" && Number.isFinite(report.avgFps) && report.avgFps >= 0 && report.avgFps <= 2000)) || !label(report.graphicsDriver) || !["unavailable", "9", "10", "10.0", "10.1", "11", "11.0", "11.1", "12", "12.0", "12.1", "12.2", "D3D9", "D3D10", "D3D10.0", "D3D10.1", "D3D11", "D3D11.0", "D3D11.1", "D3D12", "D3D12.0", "D3D12.1", "D3D12.2"].includes(report.d3dLevel) || !Number.isInteger(report.durationSeconds) || report.durationSeconds < 1 || report.durationSeconds > 86400) throw new Error("fields");
 }
 
 function label(value) { return typeof value === "string" && value.trim().length >= 1 && value.length <= 120 && LABEL_RE.test(value.trim()); }
