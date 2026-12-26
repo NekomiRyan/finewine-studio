@@ -2,6 +2,8 @@
 
 Base URL: `https://finewine-compatibility-api.zhouryan16.workers.dev`
 
+The app must post to this Worker URL. Posting to `finewineproject.app/submitReport` or `finewine.web.app/submitReport` returns `404` because Firebase Hosting only serves the website.
+
 ## Read reports
 
 ```sh
